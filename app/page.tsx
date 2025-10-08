@@ -52,8 +52,8 @@ export default function App() {
       ) : (
         // If sessions have been created, display list of sessions
         <ul className="w-1/4 text-center flex flex-col space-y-4">
-          {data?.sessions?.map((session: any) => (
-            <Link href={`/session/${session.sessionId}`} className="hover:underline">Session #{session.sessionId}</Link>
+          {data?.sessions?.map((session: { sessionId: number; start: number; end: number; totalAttended: number }) => (
+            <Link key={session.sessionId} href={`/session/${session.sessionId}`} className="hover:underline">Session #{session.sessionId}</Link>
           ))}
         </ul>
       )}

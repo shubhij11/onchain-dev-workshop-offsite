@@ -16,10 +16,9 @@ import {
 } from '@coinbase/onchainkit/identity';
 import { Transaction, TransactionButton, TransactionSponsor, TransactionStatus, TransactionStatusAction, TransactionStatusLabel } from "@coinbase/onchainkit/transaction"
 import { encodeFunctionData, Hex } from 'viem';
-import { AttendanceAbi, attendenceContract } from '@/app/lib/Attendance';
+import { AttendanceAbi, attendenceContract, parseSession } from '@/app/lib/Attendance';
 import { useAccount, useChainId, useReadContract, useSwitchChain } from 'wagmi';
 import { baseSepolia } from 'viem/chains';
-import { parseSession } from '@/app/sessions/route';
 import { useEffect } from 'react';
 
 export default function App({ params }: {params: {sessionId: string}}) {

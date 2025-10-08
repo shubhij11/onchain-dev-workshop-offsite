@@ -1,7 +1,16 @@
 import { Address } from "viem";
 
 export const attendenceContract =
-  "0xe4786c9C313Ea3263856233FB71b015D63252599" as Address;
+  "0x9c62DEDe1727D2C08f1ee633C51f888871DA6c59" as Address;
+
+export function parseSession(result?: [number, number, bigint] | readonly [number, number, bigint]) {
+  if (!result) return undefined
+  return {
+    start: result[0], 
+    end: result[1], 
+    totalAttended: parseInt(result[2].toString())
+  }
+}
 export const AttendanceAbi = [
   {
     inputs: [

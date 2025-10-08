@@ -15,9 +15,13 @@ export async function POST(req: Request) {
     }
     
     // Instantiate account using private key
-    const privateKey = process.env.PRIVATE_KEY
+    let privateKey = process.env.PRIVATE_KEY
     if (!privateKey) {
       return NextResponse.json({ error: 'Server configuration error', message: 'PRIVATE_KEY environment variable is not set' }, { status: 500 });
+    }
+    // Ensure private key has 0x prefix
+    if (!privateKey.startsWith('0x')) {
+      privateKey = `0x${privateKey}`
     }
     const account = privateKeyToAccount(privateKey as Hex)
 
